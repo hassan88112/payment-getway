@@ -8,10 +8,10 @@ services:
     ports:
       - "3306:3306"
     environment:
-      MYSQL_DATABASE: payment_gateway_dev
-      MYSQL_USER: dev_user
-      MYSQL_PASSWORD: dev_password
-      MYSQL_ROOT_PASSWORD: dev_root_password
+      MYSQL_DATABASE: ${DB_NAME:-payment_gateway_dev}
+      MYSQL_USER: ${DB_USERNAME:-dev_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
 
   payment-gateway:
     build:
@@ -27,9 +27,9 @@ services:
       SPRING_PROFILES_ACTIVE: dev
       SPRING_DEVTOOLS_RESTART_ENABLED: "true"
       # Override with dev database
-      DB_NAME: payment_gateway_dev
-      DB_USERNAME: dev_user
-      DB_PASSWORD: dev_password
+      DB_NAME: ${DB_NAME:-payment_gateway_dev}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
       # Enable detailed logging
       LOGGING_LEVEL_COM_PAYMENT_GATEWAY: DEBUG
       LOGGING_LEVEL_ORG_HIBERNATE_SQL: DEBUG

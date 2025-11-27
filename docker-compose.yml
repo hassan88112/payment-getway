@@ -8,8 +8,8 @@ services:
     environment:
       MYSQL_DATABASE: ${DB_NAME:-payment_gateway}
       MYSQL_USER: ${DB_USERNAME:-paymentuser}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-password}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     ports:
       - "${DB_PORT:-3307}:3306"
     volumes:
@@ -18,7 +18,7 @@ services:
       - payment-network
     command: --default-authentication-plugin=mysql_native_password
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-rootpassword}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -36,10 +36,10 @@ services:
       DB_PORT: 3306
       DB_NAME: ${DB_NAME:-payment_gateway}
       DB_USERNAME: ${DB_USERNAME:-paymentuser}
-      DB_PASSWORD: ${DB_PASSWORD:-password}
+      DB_PASSWORD: ${DB_PASSWORD}
       
       # API Security
-      API_KEY: ${API_KEY:-default-api-key}
+      API_KEY: ${API_KEY}
       
       # Stripe Configuration
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
