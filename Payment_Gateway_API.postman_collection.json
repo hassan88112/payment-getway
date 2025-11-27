@@ -1,0 +1,412 @@
+{
+	"info": {
+		"_postman_id": "payment-gateway-api-collection",
+		"name": "Payment Gateway API",
+		"description": "Complete API collection for Payment Gateway with Paymob (Egypt) and Stripe (Other Countries) routing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Payment Operations",
+			"item": [
+				{
+					"name": "Initiate Payment - Egypt (Paymob)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 3,\n  \"productId\": 1,\n  \"countryIsoCode\": \"EG\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Initiates payment for Egypt user (Ahmed Hassan) with Paymob gateway. Returns EGP pricing (250.00 EGP for Product 1)."
+					},
+					"response": []
+				},
+				{
+					"name": "Initiate Payment - USA (Stripe)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"productId\": 1,\n  \"countryIsoCode\": \"US\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Initiates payment for US user (John Doe) with Stripe gateway. Returns USD pricing (9.99 USD for Product 1)."
+					},
+					"response": []
+				},
+				{
+					"name": "Initiate Payment - UK (Stripe)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 2,\n  \"productId\": 2,\n  \"countryIsoCode\": \"GB\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Initiates payment for UK user (Jane Smith) with Stripe gateway for yearly plan. Returns USD pricing (99.99 USD for Product 2)."
+					},
+					"response": []
+				},
+				{
+					"name": "Initiate Payment - Canada (Stripe)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 4,\n  \"productId\": 3,\n  \"countryIsoCode\": \"CA\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Initiates payment for Canada user with Stripe gateway for Pro Plan. Returns USD pricing (29.99 USD for Product 3)."
+					},
+					"response": []
+				},
+				{
+					"name": "Initiate Payment - Egypt Pro Plan (Paymob)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 5,\n  \"productId\": 3,\n  \"countryIsoCode\": \"EG\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Initiates payment for Egypt user (Mohamed Ali) with Paymob gateway for Pro Plan. Returns EGP pricing (750.00 EGP for Product 3)."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Transaction Status",
+			"item": [
+				{
+					"name": "Get Transaction Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/payments/transaction/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"transaction",
+								"1"
+							]
+						},
+						"description": "Retrieves the status and details of a specific transaction by ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Transactions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/payments/user/3/transactions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"user",
+								"3",
+								"transactions"
+							]
+						},
+						"description": "Retrieves all transactions for a specific user (User ID: 3 - Ahmed Hassan from Egypt)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get US User Transactions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/payments/user/1/transactions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"user",
+								"1",
+								"transactions"
+							]
+						},
+						"description": "Retrieves all transactions for US user (User ID: 1 - John Doe)."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Error Scenarios",
+			"item": [
+				{
+					"name": "Invalid Country ISO Code",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"productId\": 1,\n  \"countryIsoCode\": \"XX\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Test error handling for non-existent country ISO code. Expected: 404 Not Found."
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid ISO Code Format (lowercase)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"productId\": 1,\n  \"countryIsoCode\": \"eg\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Test validation for lowercase ISO code. Expected: 400 Bad Request with validation error."
+					},
+					"response": []
+				},
+				{
+					"name": "Missing Country ISO Code",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"productId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Test validation for missing country ISO code. Expected: 400 Bad Request."
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid User ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 999,\n  \"productId\": 1,\n  \"countryIsoCode\": \"US\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Test error handling for non-existent user. Expected: 404 Not Found."
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Product ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"productId\": 999,\n  \"countryIsoCode\": \"US\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"initiate"
+							]
+						},
+						"description": "Test error handling for non-existent product. Expected: 404 Not Found."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Health & Status",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/actuator/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Check if the application is running and healthy."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
+

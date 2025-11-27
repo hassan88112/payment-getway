@@ -1,0 +1,94 @@
+📌 Functional Requirements
+Users
+
+Store user data including country
+
+User country is used to determine payment gateway
+
+Products
+
+Store product info & base price
+
+Each product can have different local prices per country
+
+Product Prices
+
+Store product price per country in local currency
+
+System uses this table first when calculating price
+
+If no price → fallback to product base_price
+
+Country
+
+Each country defines which gateway to use
+
+For example:
+
+EG → Paymob
+
+US → Stripe
+
+Transactions
+
+Created when a user starts payment
+
+Must store:
+
+chosen gateway
+
+final price used
+
+redirect URL
+
+gateway transaction ID
+
+status (success / failed / pending)
+
+Updated after callback from gateway
+
+📌 Gateway Logic Requirements
+Routing Rule
+IF country.iso_code = "EG"
+       use Paymob
+ELSE
+       use Stripe
+
+📌 Payment Flow Requirements
+Initialization (Before Redirect)
+
+User selects product & country
+
+System gets correct price
+
+System selects gateway
+
+System creates transaction
+
+System calls gateway and receives redirect_url
+
+System returns redirect_url to user
+
+Callback (After Payment)
+
+Gateway sends success/failure to your callback endpoint
+
+System updates transaction status
+
+Saves gateway transaction ID
+
+Marks completed transaction
+
+📌 Non-Functional Requirements
+
+All records must be stored in database
+
+No deletion of products, countries, or prices
+
+Gateway communication must handle retries
+
+Callback must be idempotent
+
+Logging required for all transaction status changes
+
+Basic security (API keys or authentication)

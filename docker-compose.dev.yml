@@ -1,0 +1,46 @@
+version: '3.8'
+
+# Development-specific docker-compose configuration
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  mysql:
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: payment_gateway_dev
+      MYSQL_USER: dev_user
+      MYSQL_PASSWORD: dev_password
+      MYSQL_ROOT_PASSWORD: dev_root_password
+
+  payment-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build  # Use build stage for hot reload
+    volumes:
+      # Mount source code for hot reload (requires dev tools)
+      - ./src:/app/src
+      - ./pom.xml:/app/pom.xml
+      - maven_cache:/root/.m2
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DEVTOOLS_RESTART_ENABLED: "true"
+      # Override with dev database
+      DB_NAME: payment_gateway_dev
+      DB_USERNAME: dev_user
+      DB_PASSWORD: dev_password
+      # Enable detailed logging
+      LOGGING_LEVEL_COM_PAYMENT_GATEWAY: DEBUG
+      LOGGING_LEVEL_ORG_HIBERNATE_SQL: DEBUG
+    ports:
+      - "8080:8080"
+      - "5005:5005"  # Debug port
+    command: >
+      bash -c "mvn spring-boot:run 
+      -Dspring-boot.run.jvmArguments='-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005'"
+
+volumes:
+  maven_cache:
+    driver: local
+
